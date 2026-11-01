@@ -2,13 +2,13 @@ Exercice: PodAntiAffinity
 Create a namespace <ID>-firstname
 Work in your namespace (use kubens)
 Then:
-https://k8s-school.fr/labs/en/1_labs/antiaffinity/index.html
+https://k8s-school.fr/labs/k8s/en/1_labs/antiaffinity/index.html
 
 Exercice: NetworkPolicy
 
 Prereq: 
     ktbx desk
-    - Retrieve the kubeconfig file to access the new k8s cluster: https://k8s-school.fr/labs/en/0_prereqs/ssh/index.html#kubernetes-access
+    - Retrieve the kubeconfig file to access the new k8s cluster: https://k8s-school.fr/labs/k8s/en/0_prereqs/ssh/index.html#kubernetes-access
     - Launch exercice pre-requisites:
     openshift-advanced/labs/3_policies/ex4-network.sh
 
@@ -31,7 +31,7 @@ kubectx kind-kind
 
 Exercice: SCC
 ktbx desk
-- Connect to Openshift: https://k8s-school.fr/labs/en/0_prereqs/ssh/index.html#openshift-access
+- Connect to Openshift: https://k8s-school.fr/labs/k8s/en/0_prereqs/ssh/index.html#openshift-access
 ./openshift-advanced/labs/3_policies/ex3-prereq.sh 
 ./openshift-advanced/labs/3_policies/ex3-scc.sh 
 
