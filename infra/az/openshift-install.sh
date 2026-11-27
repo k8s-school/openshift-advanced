@@ -3,7 +3,7 @@
 set -euxo pipefail
 
 # OPENSHIFT_VERSION="4.16.15"
-OPENSHIFT_VERSION="4.20.4"
+OPENSHIFT_VERSION="4.22.22"
 
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 . $DIR/conf.sh
@@ -15,8 +15,9 @@ sudo chown $USER:$USER "$INSTALL_DIR"
 
 # URL="https://github.com/okd-project/okd/releases/download/4.13.0-0.okd-2023-09-30-084937/openshift-install-linux-4.13.0-0.okd-2023-09-30-084937.tar.gz"
 URL="https://mirror.openshift.com/pub/openshift-v4/clients/ocp/$OPENSHIFT_VERSION/openshift-install-linux-$OPENSHIFT_VERSION.tar.gz"
-if [ ! -e $DIR/openshift-install ]; then
-    echo "Download openshift-install"
+current=$($DIR/openshift-install version 2>/dev/null | awk 'NR==1 {print $2}' || true)
+if [ "$current" != "$OPENSHIFT_VERSION" ]; then
+    echo "Download openshift-install $OPENSHIFT_VERSION (current: ${current:-none})"
     curl -L "$URL" -o "$archive"
     tar -xzf "$archive" -C "$DIR"
 fi
